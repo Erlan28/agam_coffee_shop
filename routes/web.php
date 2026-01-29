@@ -7,14 +7,12 @@ use App\Http\Controllers\Admin\GalleryController;
 use App\Http\Controllers\Admin\ContactController;
 use App\Http\Controllers\Admin\AuthController;
 use App\Http\Controllers\Admin\ProfileController;
+use App\Http\Controllers\Admin\AdminMenuController;
 use Illuminate\Support\Facades\Route;
 use App\Models\Menu;
 
 
 // Public Routes
-Route::get('/', function () {
-    return view('welcome');
-})->name('home');
 
 Route::get('/home', function () {
     $menus = Menu::latest()->take(4)->get(); // menu unggulan
@@ -37,14 +35,20 @@ Route::middleware(['auth','admin'])->prefix('admin')->name('admin.')->group(func
     Route::put('profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::get('profile/change-password', [ProfileController::class, 'showChangePassword'])->name('profile.change-password');
     Route::post('profile/change-password', [ProfileController::class, 'updatePassword'])->name('profile.update-password');
-    
-    // Menu Management
-    Route::resource('menu', MenuController::class);
+
     
     // Order Management
     Route::resource('order', OrderController::class)->only(['index', 'show', 'destroy']);
     Route::patch('order/{order}/status', [OrderController::class, 'updateStatus'])->name('order.updateStatus');
-    
+
+    //menu management
+   Route::resource('menu', AdminMenuController::class);
+    Route::get('/menu', [AdminMenuController::class, 'index'])->name('menu.index');
+    Route::get('/menu/create', [AdminMenuController::class, 'create'])->name('menu.create');
+    Route::post('/menu', [AdminMenuController::class, 'store'])->name('menu.store');
+    Route::get('/menu/{menu}/edit', [AdminMenuController::class, 'edit'])->name('menu.edit');
+    Route::put('/menu/{menu}', [AdminMenuController::class, 'update'])->name('menu.update');
+    Route::delete('/menu/{menu}', [AdminMenuController::class, 'destroy'])->name('menu.destroy');
     // Gallery Management
     Route::resource('gallery', GalleryController::class);
     Route::get('/gallery', [GalleryController::class, 'index'])->name('gallery.index');
@@ -52,8 +56,6 @@ Route::middleware(['auth','admin'])->prefix('admin')->name('admin.')->group(func
     Route::post('/gallery', [GalleryController::class, 'store'])->name('gallery.store');
     Route::delete('/gallery/{gallery}', [GalleryController::class, 'destroy'])->name('gallery.destroy');
     
-    // Contact Management
-    Route::resource('contact', ContactController::class)->only(['index', 'show', 'destroy']);
     
     // Logout
     Route::post('logout', [AuthController::class, 'logout'])->name('logout');
