@@ -9,7 +9,7 @@
     <!-- Background Video/Image -->
     <div class="absolute inset-0">
         <div class="absolute inset-0 bg-linear-to-r from-gray-900/90 to-gray-900/70 z-10"></div>
-        <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=1920" 
+        <img src="{{ asset('assets/images/coffee-hero2.jpg') }}" 
              alt="Coffee Background" 
              class="w-full h-full object-cover">
     </div>

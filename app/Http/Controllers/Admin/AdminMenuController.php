@@ -29,6 +29,7 @@ class AdminMenuController extends Controller
             'name' => 'required',
             'price' => 'required|numeric',
             'description' => 'required',
+            'category' => 'required|in:coffee,non-coffee,pastry',
             'image' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
         ]);
 
@@ -41,6 +42,7 @@ class AdminMenuController extends Controller
             'name' => $request->name,
             'price' => $request->price,
             'description' => $request->description,
+            'category' => $request->category,
             'image' => $imagePath,
             'is_available' => true,
         ]);
@@ -62,6 +64,7 @@ class AdminMenuController extends Controller
             'name' => 'required',
             'price' => 'required|numeric',
             'description' => 'required',
+            'category' => 'required|in:coffee,non-coffee,pastry',
             'image' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
         ]);
 
@@ -76,6 +79,7 @@ class AdminMenuController extends Controller
             'name' => $request->name,
             'price' => $request->price,
             'description' => $request->description,
+            'category' => $request->category,
             'image' => $menu->image,
         ]);
 

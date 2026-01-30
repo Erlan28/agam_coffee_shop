@@ -55,6 +55,30 @@
                 @enderror
             </div>
 
+            {{-- category --}}
+            <div>
+                <label for="category" class="block text-gray-700 font-semibold mb-2">
+                    Kategori <span class="text-red-500">*</span>
+                </label>
+
+                <select id="category" name="category"
+                    class="w-full px-4 py-2 border-2 border-gray-300 rounded-lg focus:outline-none focus:border-amber-500 transition 
+                    @error('category') border-red-500 @enderror"
+                    required
+                >
+                    <option value="">-- Pilih Kategori --</option>
+                    <option value="coffee" {{ old('category') == 'coffee' ? 'selected' : '' }}>Coffee</option>
+                    <option value="non-coffee" {{ old('category') == 'non-coffee' ? 'selected' : '' }}>Non-Coffee</option>
+                    <option value="pastry" {{ old('category') == 'pastry' ? 'selected' : '' }}>Pastry</option>
+                </select>
+
+                @error('category')
+                    <p class="text-red-500 text-sm mt-1">
+                        <i class="fas fa-exclamation-circle mr-1"></i>{{ $message }}
+                    </p>
+                @enderror
+            </div>
+
             <!-- Gambar -->
             <div>
                 <label for="image" class="block text-gray-700 font-semibold mb-2">

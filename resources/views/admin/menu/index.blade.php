@@ -17,6 +17,7 @@
                 <tr class="bg-gradient-to-r from-gray-100 to-gray-50 border-b border-gray-200">
                     <th class="px-6 py-4 text-left text-gray-700 font-semibold">Menu</th>
                     <th class="px-6 py-4 text-left text-gray-700 font-semibold">Deskripsi</th>
+                    <th class="px-6 py-4 text-left text-gray-700 font-semibold">Kategori</th>
                     <th class="px-6 py-4 text-left text-gray-700 font-semibold">Harga</th>
                     <th class="px-6 py-4 text-left text-gray-700 font-semibold">Status</th>
                     <th class="px-6 py-4 text-center text-gray-700 font-semibold">Aksi</th>
@@ -41,6 +42,7 @@
                             </div>
                         </td>
                         <td class="px-6 py-4 text-gray-700">{{ Str::limit($menu->description, 40) }}</td>
+                        <td class="px-6 py-4 text-gray-700 capitalize">{{ $menu->category }}</td>
                         <td class="px-6 py-4">
                             <span class="font-bold text-amber-600">Rp {{ number_format($menu->price, 0, ',', '.') }}</span>
                         </td>

@@ -8,6 +8,8 @@ use App\Http\Controllers\Admin\ContactController;
 use App\Http\Controllers\Admin\AuthController;
 use App\Http\Controllers\Admin\ProfileController;
 use App\Http\Controllers\Admin\AdminMenuController;
+use App\Http\Controllers\CartController;
+use App\Http\Controllers\CheckoutController;
 use Illuminate\Support\Facades\Route;
 use App\Models\Menu;
 
@@ -19,6 +21,16 @@ Route::get('/home', function () {
     return view('user.home', compact('menus'));
 })->name('home');
 Route::get('/menu', [MenuController::class, 'publicIndex'])->name('menu.public.index');
+
+// Cart Routes
+Route::get('/cart', [CartController::class, 'index'])->name('cart.index');
+Route::post('/cart/add/{menu}', [CartController::class, 'addToCart'])->name('cart.add');
+Route::post('/cart/update/{id}', [CartController::class, 'update'])->name('cart.update');
+Route::post('/cart/remove/{id}', [CartController::class, 'remove'])->name('cart.remove');
+
+//checkout routes
+Route::get('/checkout', [CheckoutController::class, 'index'])->name('checkout.index');
+Route::post('/checkout', [CheckoutController::class, 'store'])->name('checkout.store');
 
 // Admin Authentication
 Route::get('/admin/login', [AuthController::class, 'showLogin'])->name('admin.login');

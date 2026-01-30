@@ -25,15 +25,28 @@
     <div class="container mx-auto px-4">
         
         <div class="flex flex-wrap justify-center gap-4 mb-12" data-aos="fade-up">
-            <button class="px-6 py-2 rounded-full bg-amber-500 text-gray-900 font-bold shadow-lg">All Menu</button>
-            <button class="px-6 py-2 rounded-full bg-white text-gray-600 font-semibold hover:bg-amber-500 hover:text-gray-900 transition-all">Coffee</button>
-            <button class="px-6 py-2 rounded-full bg-white text-gray-600 font-semibold hover:bg-amber-500 hover:text-gray-900 transition-all">Non-Coffee</button>
-            <button class="px-6 py-2 rounded-full bg-white text-gray-600 font-semibold hover:bg-amber-500 hover:text-gray-900 transition-all">Pastry</button>
+            <button class="filter-btn px-6 py-2 rounded-full bg-amber-500 text-gray-900 font-bold shadow-lg" data-filter="all">
+                All Menu
+            </button>
+
+            <button class="filter-btn px-6 py-2 rounded-full bg-white text-gray-600 font-semibold hover:bg-amber-500 hover:text-gray-900 transition-all" data-filter="coffee">
+                Coffee
+            </button>
+
+            <button class="filter-btn px-6 py-2 rounded-full bg-white text-gray-600 font-semibold hover:bg-amber-500 hover:text-gray-900 transition-all" data-filter="non-coffee">
+                Non-Coffee
+            </button>
+
+            <button class="filter-btn px-6 py-2 rounded-full bg-white text-gray-600 font-semibold hover:bg-amber-500 hover:text-gray-900 transition-all" data-filter="pastry">
+                Pastry
+            </button>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             @forelse ($menus as $menu)
-            <div class="group bg-white rounded-3xl overflow-hidden shadow-md hover-lift transition-all duration-300 border border-gray-100" data-aos="fade-up" data-aos-delay="{{ $loop->index * 50 }}">
+            <div class="menu-item group bg-white rounded-3xl overflow-hidden shadow-md hover-lift transition-all duration-300 border border-gray-100" data-category="{{ $menu->category }}"
+                data-aos="fade-up"
+                data-aos-delay="{{ $loop->index * 50 }}">
                 <div class="relative h-64 overflow-hidden">
                     <img src="{{ asset('storage/' . $menu->image) }}" 
                          alt="{{ $menu->name }}" 
@@ -68,11 +81,16 @@
                             <span class="text-xl font-bold text-gray-900">Rp {{ number_format($menu->price, 0, ',', '.') }}</span>
                         </div>
                         
-                        <button class="w-12 h-12 bg-gray-900 hover:bg-amber-500 text-white hover:text-gray-900 rounded-2xl flex items-center justify-center transition-all duration-300 shadow-lg shadow-gray-200">
-                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
-                            </svg>
-                        </button>
+                        <form action="{{ route('cart.add', $menu->id) }}" method="POST">
+                            @csrf
+                            <button
+                                class="w-12 h-12 bg-gray-900 hover:bg-amber-500 text-white hover:text-gray-900 rounded-2xl flex items-center justify-center transition-all duration-300 shadow-lg shadow-gray-200">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M12 4v16m8-8H4"/>
+                                </svg>
+                            </button>
+                        </form>
                     </div>
                 </div>
             </div>
@@ -108,5 +126,43 @@
         </div>
     </div>
 </section>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const buttons = document.querySelectorAll('.filter-btn');
+        const items = document.querySelectorAll('.menu-item');
+
+        buttons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const filter = btn.dataset.filter;
+
+                // Update button styles
+                buttons.forEach(b => {
+                    b.classList.remove('bg-amber-500', 'text-gray-900', 'shadow-lg');
+                    b.classList.add('bg-white', 'text-gray-600');
+                });
+
+                btn.classList.remove('bg-white', 'text-gray-600');
+                btn.classList.add('bg-amber-500', 'text-gray-900', 'shadow-lg');
+
+                // Filter menu items
+                items.forEach(item => {
+                    const itemCategory = item.dataset.category.toLowerCase().trim();
+                    if (filter === 'all' || itemCategory === filter) {
+                        item.style.display = '';
+                        item.classList.add('animate-fadeIn');
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Set "All Menu" as active on page load
+        const allBtn = document.querySelector('[data-filter="all"]');
+        if (allBtn) {
+            allBtn.click();
+        }
+    });
+</script>
 
 @endsection
