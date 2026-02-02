@@ -6,6 +6,7 @@
 <div class="mb-6 flex justify-between items-center">
     <h3 class="text-xl font-bold text-gray-800">Daftar Pesanan</h3>
     <div class="flex gap-2">
+        <a href="{{ route('admin.order.export') }}" class="bg-gray-800 text-white px-4 py-2 rounded-lg hover:bg-gray-700">Export PDF</a>
         <select id="statusFilter" class="px-4 py-2 border-2 border-gray-300 rounded-lg focus:outline-none focus:border-blue-500" onchange="filterByStatus()">
             <option value="">Semua Status</option>
             <option value="pending">Pending</option>

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Coffee Shop - @yield('title', 'Premium Coffee Experience')</title>
+    <title>Agam Coffee - @yield('title', 'Premium Coffee Experience')</title>
     
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -136,7 +136,7 @@
             <div class="container mx-auto px-4">
                 <div class="flex justify-between items-center py-4">
                     <!-- Logo -->
-                    <a href="/" class="flex items-center space-x-3 group">
+                    <a href="/home" class="flex items-center space-x-3 group">
                         <div class="relative">
                             <svg class="w-12 h-12 text-amber-500 transform group-hover:rotate-12 transition-transform duration-300" fill="currentColor" viewBox="0 0 24 24">
                                 <path d="M2 21h19v-3H2v3zM20 8H4V6h16v2zm0-7H4c-1.1 0-2 .9-2 2v3c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V3c0-1.1-.9-2-2-2zM4 14h16v3H4v-3z"/>
@@ -185,6 +185,9 @@
                                 </span>
                             </button>
                         </a>
+                        <a href="{{ route('order.my') }}" class="relative text-white hover:text-amber-400 transition-colors">
+                            <button class="ml-3 px-3 py-1 bg-white/10 hover:bg-white/20 rounded-full text-sm">Pesanan Saya</button>
+                        </a>
                         
                         <a href="#order" class="bg-amber-500 hover:bg-amber-600 text-gray-900 px-6 py-2 rounded-full font-semibold transition-all duration-300 transform hover:scale-105 glow">
                             Order Now
@@ -230,7 +233,7 @@
                         <svg class="w-10 h-10 text-amber-500" fill="currentColor" viewBox="0 0 24 24">
                             <path d="M2 21h19v-3H2v3zM20 8H4V6h16v2zm0-7H4c-1.1 0-2 .9-2 2v3c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V3c0-1.1-.9-2-2-2zM4 14h16v3H4v-3z"/>
                         </svg>
-                        <h3 class="text-xl font-bold">Coffee Shop</h3>
+                        <h3 class="text-xl font-bold">Agam Coffee</h3>
                     </div>
                     <p class="text-gray-300 mb-4">
                         Nikmati kopi terbaik dengan cita rasa nusantara yang autentik dan berkualitas premium.

@@ -4,7 +4,9 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Order;
+use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\View;
 
 class OrderController extends Controller
 {
@@ -17,7 +19,7 @@ class OrderController extends Controller
     public function show(Order $order)
     {
         $order->load('items.menu');
-        return view('admin.orders.show', compact('order'));
+        return view('admin.order.show', compact('order'));
     }
 
     public function updateStatus(Request $request, Order $order)
@@ -35,6 +37,17 @@ class OrderController extends Controller
     {
         $order->delete();
         return redirect()->route('admin.order.index')->with('success', 'Order berhasil dihapus');
+    }
+
+    public function exportPdf(Request $request)
+    {
+        $orders = Order::latest()->with('items.menu')->get();
+
+        $data = compact('orders');
+
+        // Generate PDF dan download
+        $pdf = \Barryvdh\DomPDF\Facade\Pdf::loadView('admin.order.pdf', $data);
+        return $pdf->download('laporan_pesanan_'.date('Ymd_His').'.pdf');
     }
 
 }

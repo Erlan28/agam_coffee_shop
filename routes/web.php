@@ -10,6 +10,8 @@ use App\Http\Controllers\Admin\ProfileController;
 use App\Http\Controllers\Admin\AdminMenuController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\CheckoutController;
+use App\Http\Controllers\UserGalleryController;
+use App\Http\Controllers\UserOrderController;
 use Illuminate\Support\Facades\Route;
 use App\Models\Menu;
 
@@ -21,6 +23,11 @@ Route::get('/home', function () {
     return view('user.home', compact('menus'));
 })->name('home');
 Route::get('/menu', [MenuController::class, 'publicIndex'])->name('menu.public.index');
+Route::get('/about', function () {
+    return view('user.about');
+})->name('about');
+
+Route::get('/gallery', [UserGalleryController::class, 'index'])->name('gallery.index');
 
 // Cart Routes
 Route::get('/cart', [CartController::class, 'index'])->name('cart.index');
@@ -31,6 +38,12 @@ Route::post('/cart/remove/{id}', [CartController::class, 'remove'])->name('cart.
 //checkout routes
 Route::get('/checkout', [CheckoutController::class, 'index'])->name('checkout.index');
 Route::post('/checkout', [CheckoutController::class, 'store'])->name('checkout.store');
+
+// Order Status Route
+Route::get('/order/status/{order_number}', [UserOrderController::class, 'status'])->name('order.status');
+// My Orders (customer) - show orders for session phone or by ?phone=
+Route::get('/order/my', [UserOrderController::class, 'my'])->name('order.my');
+
 
 // Admin Authentication
 Route::get('/admin/login', [AuthController::class, 'showLogin'])->name('admin.login');
@@ -51,6 +64,7 @@ Route::middleware(['auth','admin'])->prefix('admin')->name('admin.')->group(func
     
     // Order Management
     Route::resource('order', OrderController::class)->only(['index', 'show', 'destroy']);
+    Route::get('order/export/pdf', [OrderController::class, 'exportPdf'])->name('order.export');
     Route::patch('order/{order}/status', [OrderController::class, 'updateStatus'])->name('order.updateStatus');
 
     //menu management
@@ -67,6 +81,8 @@ Route::middleware(['auth','admin'])->prefix('admin')->name('admin.')->group(func
     Route::get('/gallery/create', [GalleryController::class, 'create'])->name('gallery.create');
     Route::post('/gallery', [GalleryController::class, 'store'])->name('gallery.store');
     Route::delete('/gallery/{gallery}', [GalleryController::class, 'destroy'])->name('gallery.destroy');
+
+    // Order Management
     
     
     // Logout
