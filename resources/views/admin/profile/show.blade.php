@@ -80,6 +80,10 @@
                     <i class="fas fa-images text-lg text-amber-600"></i>
                     <span class="font-semibold">Gallery</span>
                 </a>
+                <a href="{{ route('admin.contact.index') }}" class="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-50 transition text-gray-700 hover:text-amber-600">
+                    <i class="fas fa-envelope text-lg text-amber-600"></i>
+                    <span class="font-semibold">Pesan Masuk</span>
+                </a>
             </div>
         </div>
 

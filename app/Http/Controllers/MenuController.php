@@ -7,9 +7,21 @@ use Illuminate\Http\Request;
 class MenuController extends Controller
 {
     // Tampilkan menu untuk pengguna umum
-    public function publicIndex()
+    public function publicIndex(Request $request)
     {
-        $menus = Menu::where('is_available', true)->paginate(10);
-        return view('user.menu', compact('menus'));
+        $query = Menu::where('is_available', true);
+
+        if ($request->filled('q')) {
+            $keyword = $request->q;
+            $query->where(function ($qry) use ($keyword) {
+                $qry->where('name', 'like', '%' . $keyword . '%')
+                    ->orWhere('description', 'like', '%' . $keyword . '%')
+                    ->orWhere('category', 'like', '%' . $keyword . '%');
+            });
+        }
+
+        $menus = $query->paginate(10)->withQueryString();
+        $searchQuery = $request->q;
+        return view('user.menu', compact('menus', 'searchQuery'));
     }
 }

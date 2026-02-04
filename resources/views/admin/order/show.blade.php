@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 
-@section('page-title', 'Detail Pesanan #' . str_pad($order->id, 5, '0', STR_PAD_LEFT))
+@section('page-title', 'Detail Pesanan ' . ($order->order_number ?? '#' . str_pad($order->id, 5, '0', STR_PAD_LEFT)))
 
 @section('content')
 <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
@@ -49,7 +49,7 @@
                         <i class="fas fa-box text-blue-600"></i> Detail Item
                     </h4>
                     <div class="space-y-3">
-                        @forelse($order->items ?? [] as $item)
+                        @forelse($order->items as $item)
                             <div class="flex items-center justify-between bg-gray-50 p-4 rounded-lg border-l-4 border-blue-500">
                                 <div>
                                     <p class="font-semibold text-gray-800">{{ $item->menu->name ?? 'Menu Terhapus' }}</p>

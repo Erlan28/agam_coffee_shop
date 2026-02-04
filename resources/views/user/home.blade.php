@@ -273,10 +273,10 @@
         </div>
 
         <div class="grid grid-cols-2 md:grid-cols-4 gap-4" data-aos="fade-up">
-            @for ($i = 1; $i <= 8; $i++)
+            @foreach ($galleries as $gallery)
             <div class="group relative overflow-hidden rounded-2xl shadow-lg hover-lift h-64 cursor-pointer">
-                <img src="https://images.unsplash.com/photo-{{ 1495474472287 + $i }}?w=400" 
-                     alt="Gallery {{ $i }}" 
+                <img src="{{ asset('storage/' . $gallery->image) }}" 
+                     alt="Gallery {{ $gallery->id }}" 
                      class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
                 <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                     <div class="absolute bottom-0 left-0 right-0 p-4 text-white transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
@@ -290,7 +290,7 @@
                     </svg>
                 </div>
             </div>
-            @endfor
+            @endforeach
         </div>
 
         <div class="text-center mt-12" data-aos="fade-up">

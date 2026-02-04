@@ -23,7 +23,15 @@
 
 <section class="py-16 bg-gray-50">
     <div class="container mx-auto px-4">
-        
+        @if(!empty($searchQuery))
+        <div class="mb-8 p-4 bg-amber-50 border border-amber-200 rounded-2xl" data-aos="fade-up">
+            <p class="text-gray-700">
+                Hasil pencarian untuk <strong class="text-amber-700">"{{ e($searchQuery) }}"</strong>
+                — {{ $menus->total() }} item ditemukan.
+            </p>
+        </div>
+        @endif
+
         <div class="flex flex-wrap justify-center gap-4 mb-12" data-aos="fade-up">
             <button class="filter-btn px-6 py-2 rounded-full bg-amber-500 text-gray-900 font-bold shadow-lg" data-filter="all">
                 All Menu

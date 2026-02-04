@@ -1,10 +1,11 @@
 <?php
 
 use App\Http\Controllers\MenuController;
+use App\Http\Controllers\ContactController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\Admin\OrderController;
 use App\Http\Controllers\Admin\GalleryController;
-use App\Http\Controllers\Admin\ContactController;
+use App\Http\Controllers\Admin\ContactController as AdminContactController;
 use App\Http\Controllers\Admin\AuthController;
 use App\Http\Controllers\Admin\ProfileController;
 use App\Http\Controllers\Admin\AdminMenuController;
@@ -12,6 +13,7 @@ use App\Http\Controllers\CartController;
 use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\UserGalleryController;
 use App\Http\Controllers\UserOrderController;
+use App\Models\Gallery;
 use Illuminate\Support\Facades\Route;
 use App\Models\Menu;
 
@@ -20,12 +22,16 @@ use App\Models\Menu;
 
 Route::get('/home', function () {
     $menus = Menu::latest()->take(4)->get(); // menu unggulan
-    return view('user.home', compact('menus'));
+    $galleries = Gallery::latest()->take(6)->get(); // galeri terbaru
+    return view('user.home', compact('menus', 'galleries'));
 })->name('home');
 Route::get('/menu', [MenuController::class, 'publicIndex'])->name('menu.public.index');
 Route::get('/about', function () {
     return view('user.about');
 })->name('about');
+
+Route::get('/contact', [ContactController::class, 'index'])->name('contact.index');
+Route::post('/contact', [ContactController::class, 'store'])->name('contact.store');
 
 Route::get('/gallery', [UserGalleryController::class, 'index'])->name('gallery.index');
 
@@ -67,24 +73,17 @@ Route::middleware(['auth','admin'])->prefix('admin')->name('admin.')->group(func
     Route::get('order/export/pdf', [OrderController::class, 'exportPdf'])->name('order.export');
     Route::patch('order/{order}/status', [OrderController::class, 'updateStatus'])->name('order.updateStatus');
 
-    //menu management
-   Route::resource('menu', AdminMenuController::class);
-    Route::get('/menu', [AdminMenuController::class, 'index'])->name('menu.index');
-    Route::get('/menu/create', [AdminMenuController::class, 'create'])->name('menu.create');
-    Route::post('/menu', [AdminMenuController::class, 'store'])->name('menu.store');
-    Route::get('/menu/{menu}/edit', [AdminMenuController::class, 'edit'])->name('menu.edit');
-    Route::put('/menu/{menu}', [AdminMenuController::class, 'update'])->name('menu.update');
-    Route::delete('/menu/{menu}', [AdminMenuController::class, 'destroy'])->name('menu.destroy');
-    // Gallery Management
-    Route::resource('gallery', GalleryController::class);
-    Route::get('/gallery', [GalleryController::class, 'index'])->name('gallery.index');
-    Route::get('/gallery/create', [GalleryController::class, 'create'])->name('gallery.create');
-    Route::post('/gallery', [GalleryController::class, 'store'])->name('gallery.store');
-    Route::delete('/gallery/{gallery}', [GalleryController::class, 'destroy'])->name('gallery.destroy');
+    // Menu Management
+    Route::resource('menu', AdminMenuController::class)->only(['index', 'create', 'store', 'edit', 'update', 'destroy']);
 
-    // Order Management
-    
-    
+    // Gallery Management
+    Route::resource('gallery', GalleryController::class)->only(['index', 'create', 'store', 'destroy']);
+
+    // Pesan Masuk (Contact)
+    Route::get('contact', [AdminContactController::class, 'index'])->name('contact.index');
+    Route::get('contact/{contact}', [AdminContactController::class, 'show'])->name('contact.show');
+    Route::delete('contact/{contact}', [AdminContactController::class, 'destroy'])->name('contact.destroy');
+
     // Logout
     Route::post('logout', [AuthController::class, 'logout'])->name('logout');
 });

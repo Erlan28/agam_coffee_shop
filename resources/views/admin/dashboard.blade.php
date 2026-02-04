@@ -3,7 +3,7 @@
 @section('page-title', 'Dashboard')
 
 @section('content')
-<div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6 mb-8">
     <!-- Total Menu -->
     <div class="bg-white rounded-lg shadow-md p-6 border-l-4 border-amber-500">
         <div class="flex items-center justify-between">
@@ -47,6 +47,17 @@
             <i class="fas fa-hourglass-half text-4xl text-orange-400 opacity-20"></i>
         </div>
     </div>
+
+    <!-- Pesan Masuk -->
+    <a href="{{ route('admin.contact.index') }}" class="bg-white rounded-lg shadow-md p-6 border-l-4 border-purple-500 hover:shadow-lg transition block">
+        <div class="flex items-center justify-between">
+            <div>
+                <p class="text-gray-600 text-sm font-semibold">Pesan Masuk</p>
+                <p class="text-3xl font-bold text-gray-800 mt-2">{{ $totalContacts ?? 0 }}</p>
+            </div>
+            <i class="fas fa-envelope text-4xl text-purple-400 opacity-20"></i>
+        </div>
+    </a>
 </div>
 
 <!-- Recent Items -->
@@ -102,7 +113,7 @@
                             <div class="flex justify-between items-start mb-2">
                                 <div>
                                     <p class="font-semibold text-gray-800">{{ $order->customer_name }}</p>
-                                    <p class="text-sm text-gray-500">{{ $order->order_number }}</p>
+                                    <p class="text-sm text-gray-500">{{ $order->order_number ?? '#' . $order->id }}</p>
                                 </div>
                                 <span class="@if($order->status == 'pending') bg-yellow-100 text-yellow-800 @elseif($order->status == 'diproses') bg-blue-100 text-blue-800 @else bg-green-100 text-green-800 @endif px-2 py-1 rounded text-xs font-semibold">
                                     {{ ucfirst($order->status) }}

@@ -6,8 +6,10 @@
 <div class="mb-6 flex justify-between items-center">
     <h3 class="text-xl font-bold text-gray-800">Daftar Pesanan</h3>
     <div class="flex gap-2">
-        <a href="{{ route('admin.order.export') }}" class="bg-gray-800 text-white px-4 py-2 rounded-lg hover:bg-gray-700">Export PDF</a>
-        <select id="statusFilter" class="px-4 py-2 border-2 border-gray-300 rounded-lg focus:outline-none focus:border-blue-500" onchange="filterByStatus()">
+        <a href="{{ route('admin.order.export') }}" class="bg-amber-600 hover:bg-amber-700 text-white font-semibold px-4 py-2 rounded-lg transition flex items-center gap-2">
+            <i class="fas fa-file-pdf"></i> Export PDF
+        </a>
+        <select id="statusFilter" class="px-4 py-2 border-2 border-gray-300 rounded-lg focus:outline-none focus:border-amber-500" onchange="filterByStatus()">
             <option value="">Semua Status</option>
             <option value="pending">Pending</option>
             <option value="diproses">Diproses</option>
@@ -21,7 +23,7 @@
         <table class="w-full">
             <thead>
                 <tr class="bg-gradient-to-r from-gray-100 to-gray-50 border-b border-gray-200">
-                    <th class="px-6 py-4 text-left text-gray-700 font-semibold">ID Pesanan</th>
+                    <th class="px-6 py-4 text-left text-gray-700 font-semibold">No. Pesanan</th>
                     <th class="px-6 py-4 text-left text-gray-700 font-semibold">Pelanggan</th>
                     <th class="px-6 py-4 text-left text-gray-700 font-semibold">Telepon</th>
                     <th class="px-6 py-4 text-left text-gray-700 font-semibold">Total</th>
@@ -34,7 +36,7 @@
                 @forelse($orders as $order)
                     <tr class="border-b border-gray-200 hover:bg-gray-50 transition" data-status="{{ $order->status }}">
                         <td class="px-6 py-4">
-                            <span class="font-semibold text-gray-800">#{{ str_pad($order->id, 5, '0', STR_PAD_LEFT) }}</span>
+                            <span class="font-semibold text-gray-800">{{ $order->order_number ?? '#' . str_pad($order->id, 5, '0', STR_PAD_LEFT) }}</span>
                         </td>
                         <td class="px-6 py-4">
                             <div>

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin - Coffee Shop</title>
+    <title>Admin - Agam Coffee</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
@@ -14,12 +14,12 @@
             <div class="h-20 flex items-center px-6 border-b border-amber-700">
                 <i class="fas fa-coffee mr-3 text-2xl"></i>
                 <div>
-                    <h1 class="text-2xl font-bold">Coffee</h1>
+                    <h1 class="text-xl font-bold">Agam Coffee</h1>
                     <p class="text-xs text-amber-100">Admin Panel</p>
                 </div>
             </div>
 
-            <nav class="mt-6">
+            <nav class="mt-6 pb-4">
                 <a href="{{ route('admin.dashboard') }}" class="@if(request()->routeIs('admin.dashboard')) bg-amber-700 @endif flex items-center px-6 py-3 hover:bg-amber-700 transition">
                     <i class="fas fa-chart-line w-5"></i>
                     <span class="ml-3">Dashboard</span>
@@ -35,6 +35,14 @@
                 <a href="{{ route('admin.gallery.index') }}" class="@if(request()->routeIs('admin.gallery.*')) bg-amber-700 @endif flex items-center px-6 py-3 hover:bg-amber-700 transition">
                     <i class="fas fa-images w-5"></i>
                     <span class="ml-3">Galeri</span>
+                </a>
+                <a href="{{ route('admin.contact.index') }}" class="@if(request()->routeIs('admin.contact.*')) bg-amber-700 @endif flex items-center px-6 py-3 hover:bg-amber-700 transition">
+                    <i class="fas fa-envelope w-5"></i>
+                    <span class="ml-3">Pesan Masuk</span>
+                </a>
+                <a href="{{ route('admin.profile.show') }}" class="@if(request()->routeIs('admin.profile.*')) bg-amber-700 @endif flex items-center px-6 py-3 hover:bg-amber-700 transition">
+                    <i class="fas fa-user-cog w-5"></i>
+                    <span class="ml-3">Profil</span>
                 </a>
             </nav>
 

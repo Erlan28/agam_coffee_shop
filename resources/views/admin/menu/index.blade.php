@@ -74,7 +74,7 @@
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="5" class="px-6 py-12 text-center">
+                        <td colspan="6" class="px-6 py-12 text-center">
                             <div class="flex flex-col items-center gap-3">
                                 <i class="fas fa-inbox text-4xl text-gray-400"></i>
                                 <p class="text-gray-500">Belum ada menu</p>

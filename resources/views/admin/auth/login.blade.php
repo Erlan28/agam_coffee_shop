@@ -56,7 +56,7 @@
 
             <!-- Footer -->
             <div class="bg-gray-50 px-6 py-4 text-center border-t border-gray-200">
-                <p class="text-gray-600 text-sm">© 2026 Coffee Shop Admin. All rights reserved.</p>
+                <p class="text-gray-600 text-sm">© {{ date('Y') }} Agam Coffee Admin. All rights reserved.</p>
             </div>
         </div>
     </div>

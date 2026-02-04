@@ -163,14 +163,14 @@
                         <a href="/about" class="nav-link text-white font-medium hover:text-amber-400 transition-colors duration-300 pb-1">
                             About
                         </a>
-                        <a href="/contact" class="nav-link text-white font-medium hover:text-amber-400 transition-colors duration-300 pb-1">
+                        <a href="{{ route('contact.index') }}" class="nav-link text-white font-medium hover:text-amber-400 transition-colors duration-300 pb-1">
                             Contact
                         </a>
                     </div>
 
                     <!-- CTA Buttons -->
                     <div class="hidden md:flex items-center space-x-4">
-                        <button class="relative text-white hover:text-amber-400 transition-colors">
+                        <button id="searchBtn" type="button" class="relative text-white hover:text-amber-400 transition-colors" aria-label="Cari menu">
                             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
                             </svg>
@@ -206,17 +206,42 @@
                 <!-- Mobile Menu -->
                 <div id="mobileMenu" class="hidden md:hidden pb-4">
                     <div class="flex flex-col space-y-3">
-                        <a href="/" class="text-white hover:text-amber-400 transition-colors font-medium">Home</a>
-                        <a href="/menu" class="text-white hover:text-amber-400 transition-colors font-medium">Menu</a>
+                        <button type="button" id="searchBtnMobile" class="flex items-center gap-2 text-white hover:text-amber-400 transition-colors font-medium text-left">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                            Cari Menu
+                        </button>
+                        <a href="{{ route('home') }}" class="text-white hover:text-amber-400 transition-colors font-medium">Home</a>
+                        <a href="{{ route('menu.public.index') }}" class="text-white hover:text-amber-400 transition-colors font-medium">Menu</a>
                         <a href="/gallery" class="text-white hover:text-amber-400 transition-colors font-medium">Gallery</a>
                         <a href="/about" class="text-white hover:text-amber-400 transition-colors font-medium">About</a>
-                        <a href="/contact" class="text-white hover:text-amber-400 transition-colors font-medium">Contact</a>
+                        <a href="{{ route('contact.index') }}" class="text-white hover:text-amber-400 transition-colors font-medium">Contact</a>
                         <a href="#order" class="bg-amber-500 text-gray-900 px-6 py-2 rounded-full font-semibold text-center">Order Now</a>
                     </div>
                 </div>
             </div>
         </div>
     </nav>
+
+    <!-- Search Modal -->
+    <div id="searchModal" class="fixed inset-0 z-[60] hidden" aria-hidden="true">
+        <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" id="searchModalBackdrop"></div>
+        <div class="relative flex items-start justify-center pt-20 px-4">
+            <div class="w-full max-w-xl bg-white rounded-2xl shadow-2xl overflow-hidden" data-aos="fade-down">
+                <form id="searchForm" action="{{ route('menu.public.index') }}" method="GET" class="flex">
+                    <input type="text" name="q" id="searchInput" placeholder="Cari menu (nama, kategori)..." 
+                           class="flex-1 px-6 py-4 text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-0 text-lg"
+                           autocomplete="off">
+                    <button type="submit" class="px-6 py-4 bg-amber-500 hover:bg-amber-600 text-gray-900 font-semibold transition-colors flex items-center gap-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                        </svg>
+                        Cari
+                    </button>
+                </form>
+                <p class="px-6 py-3 text-sm text-gray-500 border-t border-gray-100">Tekan ESC untuk menutup</p>
+            </div>
+        </div>
+    </div>
 
     <!-- Main Content -->
     <main class="pt-20">
@@ -259,7 +284,7 @@
                         <li><a href="/menu" class="text-gray-300 hover:text-amber-400 transition-colors">Menu</a></li>
                         <li><a href="/gallery" class="text-gray-300 hover:text-amber-400 transition-colors">Gallery</a></li>
                         <li><a href="/about" class="text-gray-300 hover:text-amber-400 transition-colors">About Us</a></li>
-                        <li><a href="/contact" class="text-gray-300 hover:text-amber-400 transition-colors">Contact</a></li>
+                        <li><a href="{{ route('contact.index') }}" class="text-gray-300 hover:text-amber-400 transition-colors">Contact</a></li>
                     </ul>
                 </div>
 
@@ -333,6 +358,34 @@
             duration: 800,
             once: true,
             offset: 100
+        });
+
+        // Search Modal
+        const searchBtn = document.getElementById('searchBtn');
+        const searchModal = document.getElementById('searchModal');
+        const searchModalBackdrop = document.getElementById('searchModalBackdrop');
+        const searchInput = document.getElementById('searchInput');
+
+        function openSearchModal() {
+            searchModal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+            setTimeout(() => searchInput.focus(), 100);
+        }
+
+        function closeSearchModal() {
+            searchModal.classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        searchBtn.addEventListener('click', openSearchModal);
+        const searchBtnMobile = document.getElementById('searchBtnMobile');
+        if (searchBtnMobile) searchBtnMobile.addEventListener('click', () => { mobileMenu.classList.add('hidden'); menuIcon.classList.remove('hidden'); closeIcon.classList.add('hidden'); openSearchModal(); });
+        searchModalBackdrop.addEventListener('click', closeSearchModal);
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !searchModal.classList.contains('hidden')) {
+                closeSearchModal();
+            }
         });
 
         // Mobile Menu Toggle
